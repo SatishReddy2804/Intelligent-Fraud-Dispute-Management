@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-surface-muted: #f1f5f9;
+    --bg-sidebar: #0f172a;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+    --shadow-elevated: 0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -6px rgb(15 23 42 / 0.04);
+
+    --status-success: #059669;
+    --status-success-bg: #ecfdf5;
+    --status-warning: #d97706;
+    --status-warning-bg: #fffbeb;
+    --status-danger: #dc2626;
+    --status-danger-bg: #fef2f2;
+    --status-info: #0284c7;
+    --status-info-bg: #f0f9ff;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #070b14;
+    --bg-surface: #0d1424;
+    --bg-surface-elevated: #131c31;
+    --bg-surface-muted: #162038;
+    --bg-sidebar: #090e1a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-subtle: #1e293b;
+    --border-strong: #334155;
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.25);
+    --shadow-elevated: 0 14px 32px -6px rgb(0 0 0 / 0.55);
+
+    --status-success: #34d399;
+    --status-success-bg: rgb(16 185 129 / 0.14);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgb(245 158 11 / 0.14);
+    --status-danger: #f87171;
+    --status-danger-bg: rgb(239 68 68 / 0.14);
+    --status-info: #38bdf8;
+    --status-info-bg: rgb(56 189 248 / 0.14);
+  }
+
+  /* Accent Themes */
+  :root,
+  [data-accent="ocean"] {
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-soft: rgb(2 132 199 / 0.12);
+    --accent-foreground: #ffffff;
+  }
+  [data-accent="indigo"] {
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: rgb(79 70 229 / 0.12);
+    --accent-foreground: #ffffff;
+  }
+  [data-accent="emerald"] {
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-soft: rgb(5 150 105 / 0.12);
+    --accent-foreground: #ffffff;
+  }
+  [data-accent="midnight"] {
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgb(37 99 235 / 0.12);
+    --accent-foreground: #ffffff;
+  }
+  [data-accent="graphite"] {
+    --accent: #475569;
+    --accent-hover: #334155;
+    --accent-soft: rgb(71 85 105 / 0.14);
+    --accent-foreground: #ffffff;
+  }
+
+  [data-theme="dark"][data-accent="ocean"] {
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --accent-soft: rgb(56 189 248 / 0.16);
+    --accent-foreground: #082f49;
+  }
+  [data-theme="dark"][data-accent="indigo"] {
+    --accent: #818cf8;
+    --accent-hover: #6366f1;
+    --accent-soft: rgb(129 140 248 / 0.16);
+    --accent-foreground: #1e1b4b;
+  }
+  [data-theme="dark"][data-accent="emerald"] {
+    --accent: #34d399;
+    --accent-hover: #10b981;
+    --accent-soft: rgb(52 211 153 / 0.16);
+    --accent-foreground: #022c22;
+  }
+  [data-theme="dark"][data-accent="midnight"] {
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --accent-soft: rgb(96 165 250 / 0.16);
+    --accent-foreground: #0f172a;
+  }
+  [data-theme="dark"][data-accent="graphite"] {
+    --accent: #94a3b8;
+    --accent-hover: #cbd5e1;
+    --accent-soft: rgb(148 163 184 / 0.16);
+    --accent-foreground: #0f172a;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle utility classes backed by design tokens */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-elevated);
+}

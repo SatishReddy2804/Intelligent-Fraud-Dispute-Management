@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: safetrace-integration-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: SERVICENOW_INSTANCE_URL
+        sync: false
+      - key: SERVICENOW_TIMEOUT_MS
+        value: "15000"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_TTL_MINUTES
+        value: "480"
+      - key: ALLOWED_ORIGINS
+        sync: false
